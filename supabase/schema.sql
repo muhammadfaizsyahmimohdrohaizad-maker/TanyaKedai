@@ -1,0 +1,2 @@
+-- Tables: invite_codes, shops, orders, chat_logs, promo_logs, admin_attempts
+-- Written in the database phase; see docs/system-design.md "Data model".
