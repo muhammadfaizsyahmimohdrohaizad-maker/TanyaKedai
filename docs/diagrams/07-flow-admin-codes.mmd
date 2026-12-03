@@ -1,0 +1,10 @@
+flowchart TD
+  A([Admin: invite codes]) --> B[Type seller name, pick 24 hours, 3 days or 7 days]
+  B --> C[Jana kod: single-use code, e.g. JB-M4XT-ROS]
+  C --> D[Copy message or tap Hantar di WhatsApp]
+  D --> E([Seller opens /setup?code=... with the code filled in])
+  A --> F[All codes: unused, used, revoked, expired]
+  F --> G{Unused?}
+  G -->|yes| H[Batal revokes it]
+  G -->|no| I[Read only]
+  A --> J[Log keluar clears the admin cookie]

@@ -1,0 +1,18 @@
+flowchart TD
+  A([Customer taps the link in the WhatsApp greeting]) --> P{Assistant paused?}
+  P -->|yes| Q[Show: owner will reply on WhatsApp, with WhatsApp owner button]
+  P -->|no| B[Chat page: shop name, greeting, quick-reply chips]
+  B --> C[Customer types or taps a chip]
+  C --> D{Empty or over 1000 characters?}
+  D -->|yes| C
+  D -->|no| E[Show bubble and typing dots, POST /api/chat]
+  E --> F{Server answer}
+  F -->|reply| G[Show reply bubble]
+  F -->|429 rate limited| H[Slow-down notice and WhatsApp owner button]
+  F -->|error or timeout| I[Fallback message and WhatsApp owner button]
+  G --> J{Order confirmed?}
+  J -->|yes| K[Order-sent tag; order appears in the owner's Orders tab]
+  J -->|no| C
+  K --> C
+  H --> C
+  I --> C

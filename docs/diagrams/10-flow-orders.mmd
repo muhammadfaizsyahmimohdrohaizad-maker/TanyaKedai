@@ -1,0 +1,13 @@
+flowchart TD
+  A([Orders tab]) --> B{onboarded_at set?}
+  B -->|no| C[WhatsApp card: copy greeting with the customer link]
+  C --> D[Seller pastes it as the WhatsApp Business greeting message]
+  D --> E[Dah siap sets onboarded_at] --> F
+  B -->|yes| F[Stats: questions answered, orders, reply time]
+  F --> G[Order list, new first, refreshes every 20 seconds]
+  G --> H{Action}
+  H -->|Tandakan siap| I[status done]
+  H -->|Batal| J[status cancelled]
+  H -->|Buka semula| K[status new]
+  H -->|WhatsApp| L[Open a wa.me chat with the customer]
+  A --> M[Tabs: Info kedai, Promosi; gear opens Settings]

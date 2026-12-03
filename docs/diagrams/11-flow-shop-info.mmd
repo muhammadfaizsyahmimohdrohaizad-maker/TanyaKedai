@@ -1,0 +1,9 @@
+flowchart TD
+  A([Info kedai tab]) --> B[Edit products, prices, shipping and payment text]
+  A --> C[Remove a sold-out item or add one]
+  B --> D[Simpan]
+  C --> D
+  D --> E{Info between 20 and 4000 characters?}
+  E -->|no| F[Show the error under the field]
+  E -->|yes| G[saveInfo, clear the 60s shop cache]
+  G --> H([AI uses the new info on the next customer message])

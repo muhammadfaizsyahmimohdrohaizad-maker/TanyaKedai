@@ -1,0 +1,9 @@
+flowchart TD
+  A([Faiz opens /admin/login]) --> B{Admin cookie valid?}
+  B -->|yes| H([Admin: invite codes])
+  B -->|no| C[Enter admin password]
+  C --> D{This IP locked?}
+  D -->|yes| E[Show: try again in 15 minutes]
+  D -->|no| F{Matches ADMIN_PASSWORD?}
+  F -->|no| G[Add a failed attempt; the 5th locks for 15 minutes] --> C
+  F -->|yes| I[Reset attempts, set httpOnly signed admin cookie for 12 hours] --> H

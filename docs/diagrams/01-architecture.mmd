@@ -1,0 +1,22 @@
+flowchart LR
+  subgraph People["People"]
+    C["Customer<br/>phone browser"]
+    O["Syed Alif<br/>shop owner"]
+    F["Faiz<br/>admin"]
+  end
+  WA["WhatsApp Business<br/>greeting message with link"]
+  subgraph Vercel["Vercel, functions pinned to sin1 Singapore"]
+    UI["Next.js pages<br/>/s/slug, /setup, /terms,<br/>/dashboard/slug, /admin"]
+    API["Route handlers<br/>/api/chat, /api/promo, /api/shops,<br/>/api/dashboard, /api/admin"]
+    G["Guardrail layer<br/>Zod, rate limits, sessions,<br/>grounding check"]
+  end
+  ILMU["ILMU API, Malaysia<br/>ilmu-mini-v3.3 chat<br/>ilmu-v3.1 promo"]
+  DB[("Supabase Postgres, Singapore<br/>shops, orders, invite_codes, logs")]
+  C -->|"1 first message"| WA
+  WA -->|"2 auto-reply with link"| C
+  C -->|"3 opens link"| UI
+  O -->|"setup, dashboard"| UI
+  F -->|"invite codes"| UI
+  UI --> API --> G
+  G -->|"HTTPS, server-side key"| ILMU
+  G -->|"service role, server only"| DB

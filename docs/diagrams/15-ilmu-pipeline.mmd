@@ -1,0 +1,19 @@
+flowchart TD
+  A([POST /api/chat]) --> B[Origin check: same site only]
+  B --> C[Zod body check: slug, up to 8 turns, 1000 chars each]
+  C --> D{Rate limit: 20 per 10 min per ip_hash, 400 per day per shop}
+  D -->|over| X[429: slow-down message]
+  D -->|ok| E[Load shop from 60s in-memory cache, else Supabase]
+  E --> F[Build prompt: rules + shop info + sold-out list + last 8 turns]
+  F --> G[ILMU call: ilmu-mini-v3.3, reasoning none, max 300 tokens, json_schema, 12s timeout, X-ILMU-No-Capture]
+  G -->|200| H[Zod check and grounding check]
+  G -->|timeout or 5xx| R1{Retried already?}
+  R1 -->|no| G
+  R1 -->|yes| FB[Fallback reply and WhatsApp owner button]
+  G -->|429 rate_limit.exceeded| R2[Wait Retry-After, max 2s, once] --> G
+  G -->|429 billing.token_quota_exhausted| Q[Demo answers on, log alert for Faiz] --> FB
+  H -->|fails| FB
+  H -->|passes| I[Save order if confirmed]
+  I --> J[Respond to customer]
+  FB --> J
+  J --> K[after: write chat_log with latency_ms, tokens, guard_flag]

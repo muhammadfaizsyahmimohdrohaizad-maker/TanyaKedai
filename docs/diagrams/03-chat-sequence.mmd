@@ -1,0 +1,28 @@
+sequenceDiagram
+  autonumber
+  actor C as Customer
+  participant P as Chat page
+  participant R as /api/chat
+  participant D as Supabase
+  participant I as ILMU ilmu-mini-v3.3
+  C->>P: types "ada lagi tak?"
+  P->>P: show bubble and typing indicator
+  P->>R: POST slug and last 8 turns
+  R->>R: Origin check and Zod body check
+  R->>D: count recent messages by ip_hash, load shop (cached 60s)
+  alt over rate limit
+    R-->>P: 429 with slow-down message
+  else within limit
+    R->>I: chat completions, json_schema, reasoning none, max 300 tokens, 12s timeout, no-capture header
+    alt timeout or 5xx
+      R->>I: retry once
+    end
+    I-->>R: JSON with reply and order
+    R->>R: Zod check, price grounding check, order completeness
+    opt order confirmed
+      R->>D: insert order (skip duplicates in 15 min)
+    end
+    R-->>P: reply and orderSaved
+    R-)D: after response, write chat_log with latency_ms
+  end
+  P-->>C: show reply bubble

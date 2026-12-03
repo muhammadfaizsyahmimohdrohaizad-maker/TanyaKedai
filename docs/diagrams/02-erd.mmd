@@ -1,0 +1,63 @@
+erDiagram
+  INVITE_CODES |o--o| SHOPS : creates
+  SHOPS ||--o{ ORDERS : receives
+  SHOPS ||--o{ CHAT_LOGS : "answers questions"
+  SHOPS ||--o{ PROMO_LOGS : "writes promos"
+  INVITE_CODES {
+    text code PK
+    text label
+    timestamptz expires_at
+    uuid used_by_shop_id FK
+    timestamptz revoked_at
+    timestamptz created_at
+  }
+  SHOPS {
+    uuid id PK
+    text slug UK
+    text name
+    text info
+    text sold_out
+    jsonb sales_accounts
+    text wa_number
+    text pin_hash
+    int failed_pin_attempts
+    timestamptz locked_until
+    boolean is_paused
+    timestamptz onboarded_at
+    timestamptz terms_accepted_at
+    timestamptz proof_consent_at
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  ORDERS {
+    uuid id PK
+    uuid shop_id FK
+    text customer_name
+    text contact
+    text details
+    text status
+    timestamptz created_at
+  }
+  CHAT_LOGS {
+    bigint id PK
+    uuid shop_id FK
+    text ip_hash
+    text question
+    text answer
+    int latency_ms
+    int tokens_out
+    text guard_flag
+    timestamptz created_at
+  }
+  PROMO_LOGS {
+    bigint id PK
+    uuid shop_id FK
+    text brief
+    int latency_ms
+    timestamptz created_at
+  }
+  ADMIN_ATTEMPTS {
+    text ip_hash PK
+    int failed
+    timestamptz locked_until
+  }

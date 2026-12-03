@@ -1,0 +1,9 @@
+flowchart TD
+  A([Syed Alif opens /dashboard/slug]) --> B{Owner cookie valid?}
+  B -->|yes| G([Orders tab])
+  B -->|no| C[PIN keypad]
+  C --> D{Shop locked?}
+  D -->|yes| E[Show: try again in 15 minutes]
+  D -->|no| F{PIN correct?}
+  F -->|no| F2[Add a failed attempt; the 5th locks for 15 minutes] --> C
+  F -->|yes| F3[Reset attempts, set httpOnly signed owner cookie for 12 hours] --> G

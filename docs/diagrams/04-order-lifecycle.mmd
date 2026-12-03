@@ -1,0 +1,10 @@
+stateDiagram-v2
+  [*] --> Collecting: customer says nak order
+  Collecting --> Confirming: name, phone, items, time collected
+  Confirming --> Collecting: customer changes something
+  Confirming --> New: customer confirms, order saved
+  New --> Done: owner marks done
+  New --> Cancelled: owner cancels
+  Done --> New: reopen
+  Cancelled --> New: reopen
+  Done --> [*]

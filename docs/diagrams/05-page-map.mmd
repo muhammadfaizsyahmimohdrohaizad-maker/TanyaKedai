@@ -1,0 +1,23 @@
+flowchart TD
+  subgraph Faiz["Faiz, admin"]
+    AL["/admin/login<br/>Admin sign in"] --> AD["/admin<br/>Invite codes"]
+    AD -->|"log out"| AL
+  end
+  subgraph Owner["Syed Alif, owner"]
+    LA["/<br/>Landing"] -->|"Ada kod jemputan?"| SU["/setup?code=...<br/>Create shop"]
+    SU <--> TE["/terms<br/>Terms and privacy"]
+    SU -->|"Buat kedai"| OR["Orders tab<br/>one-time WhatsApp card"]
+    PL["/dashboard/slug<br/>PIN sign in"] --> OR
+    OR <--> SI["Info kedai tab"]
+    OR <--> PR["Promosi tab"]
+    OR -->|"gear"| ST["/dashboard/slug/settings"]
+    ST --> TE
+    ST -->|"log out"| PL
+    ST -->|"delete shop"| LA
+  end
+  subgraph Customers["Customers"]
+    CH["/s/slug<br/>AI chat"]
+  end
+  AD -->|"code sent by WhatsApp"| SU
+  OR -->|"greeting with link pasted in WhatsApp"| CH
+  CH -->|"confirmed order"| OR

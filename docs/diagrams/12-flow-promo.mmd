@@ -1,0 +1,12 @@
+flowchart TD
+  A([Promo tab]) --> B[Type what to promote, e.g. last 5 pieces of an item]
+  B --> C{3 to 500 characters?}
+  C -->|no| B
+  C -->|yes| D{Under 30 promos today?}
+  D -->|no| E[Show: daily limit reached]
+  D -->|yes| F[POST /api/promo: ilmu-v3.1, reasoning low, json_schema, 20s timeout]
+  F --> G{Valid JSON with all 3 fields?}
+  G -->|no| H[Retry once, then show a friendly error]
+  G -->|yes| I[Grounding check: no price or discount missing from shop info or brief]
+  I -->|fails| H
+  I -->|passes| J[Show 3 glass cards: WhatsApp Status, TikTok caption, broadcast, each with Copy]

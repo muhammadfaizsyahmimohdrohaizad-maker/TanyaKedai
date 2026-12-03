@@ -1,0 +1,14 @@
+flowchart TD
+  A([Settings]) --> B[Pembantu aktif switch]
+  B -->|off| B1[setPaused: chat page shows WhatsApp owner only, no ILMU calls]
+  B -->|on| B2[Assistant answers again]
+  A --> C[Kedai: WhatsApp number and sales accounts]
+  C --> C1[Tambah akaun jualan: pick Shopee, TikTok Shop, Lazada, Instagram or Facebook, enter link]
+  C1 --> C2[saveAccounts; the AI shares these links with buyers]
+  A --> D[Tukar PIN: current PIN, then new PIN]
+  A --> E[Hubungi Faiz, Terma]
+  A --> F[Log keluar clears the owner cookie]
+  A --> G[Padam semua data kedai]
+  G --> G1{Shop name typed exactly?}
+  G1 -->|no| G2[Delete button stays disabled]
+  G1 -->|yes| G3[deleteShop: shop, orders and logs deleted together]

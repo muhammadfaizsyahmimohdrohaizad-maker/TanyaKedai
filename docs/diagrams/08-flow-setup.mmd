@@ -1,0 +1,11 @@
+flowchart TD
+  A([Seller opens the setup link from Faiz]) --> B[Code filled in from the link; enter shop name, WhatsApp, products and prices, sold-out list, sales accounts, 6-digit PIN]
+  B --> C[Read terms if needed, tick both agreement boxes]
+  C --> D{All fields valid and both boxes ticked?}
+  D -->|no| E[Buat kedai stays disabled; hint says what is missing] --> B
+  D -->|yes| F[POST /api/shops]
+  F --> G{Code unused, not expired, not revoked?}
+  G -->|no| H[Show: code not valid, ask Faiz for a new one]
+  G -->|yes| I[One transaction: create shop, hash PIN, mark code used, save consent times]
+  I --> J[Set owner cookie]
+  J --> K([Orders tab with the one-time WhatsApp card])
